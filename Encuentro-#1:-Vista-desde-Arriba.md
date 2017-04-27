@@ -17,4 +17,12 @@ Así estamos mirando todo una **vertical**. Las razones por tener varias capas y
 
 # Análisis de Requerimientos
 
-Cada estudiante tiene un proyecto por implementar, de lo hablado o las ideas que uno tiene, hay que diseñar los flujos de la aplicación. Hay muchas maneras de ilustrar esos flujos, pero por ahora 
+Cada estudiante tiene un proyecto para implementar, de lo hablado o las ideas que uno tiene, hay que diseñar los flujos de la aplicación. Hay muchas maneras de ilustrar esos flujos, pero por ahora vamos a usar diagramas de flujo (flow chart) donde un diamante represente una decisión. Importante notar en ese momento no estamos pensando en código ni en los componentes de la aplicación.
+
+![FlujoLogin](https://github.com/mikeapr4/cimientos/raw/master/diagramas/flujoLogin.png)
+
+## Porque es importante diseñar así?
+
+Un buen programador tiene que escribir una aplicación que gestiona todos los posibles escenarios que puede occurir durante el uso del mismo. La pregunta principal que uno debería preguntarse para imaginar el flujo, es *que puede ir mal en esa momento?* El usuario siempre puede equivocarse, o el BBDD puede faltar la fila buscada.
+
+# HTML y Javascript
