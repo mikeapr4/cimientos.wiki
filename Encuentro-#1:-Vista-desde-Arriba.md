@@ -24,5 +24,3 @@ Cada estudiante tiene un proyecto para implementar, de lo hablado o las ideas qu
 ## Porque es importante diseñar así?
 
 Un buen programador tiene que escribir una aplicación que gestiona todos los posibles escenarios que puede occurir durante el uso del mismo. La pregunta principal que uno debería preguntarse para imaginar el flujo, es *que puede ir mal en esa momento?* El usuario siempre puede equivocarse, o el BBDD puede faltar la fila buscada.
-
-# HTML y Javascript
