@@ -5,3 +5,5 @@ Acá encontrarás páginas (lista a la derecha) con:
 * Enlaces o herramientas útiles
 * Referencías, Diagramas o fragmentos de código para compartir
 * Ejercicios por hacer
+
+*Pendiente:* un diagrama mostrando la sequencia de acciones para la aplicación de animales (websequencediagrams)
