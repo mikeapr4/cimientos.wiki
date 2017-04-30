@@ -121,7 +121,7 @@ Trinidad tiene dueño! Pero lo que aparece en la página es:
 
 Como si no tuviera. Al mirar el código de DAO, nos dimos cuenta que no hace nada con `persona_id`, pero en Workbench si pedimos esa fila (`select * from personas where id = 2`) nos la devuelve, un tipo llamado *Marcelo*.
 
-# Ejercicio
+# Ejercicio #1
 
 Decidimos agregar la funcionalidad de reconocer el dueño de la mascota. Como la clase `Animal` ya puede tener un dueño y la clase `Gato` va a emitir sonido con información del dueño si está configurado, la única clase que había que cambiar era la DAO.
 
@@ -153,3 +153,15 @@ Terminamos agregando:
                 duenio.setName(duenioNombre);
                 animal.setDuenio(duenio);
             }
+
+# Ejercicio #2
+
+No lo hicimos durante la charla, pero hablamos de como sería la lógica si queremos agregar la funcionalidad de insertar el dueño cuando insertamos la mascota (porque ahora no lo hace).
+
+Al imaginar que tenemos una mascota (`luna`) y un dueño (`alvaro`), pensamos en los pasos (en peticiones SQL):
+
+* `select id from persona where nombre = 'alvaro'`
+* `insert into persona (nombre) value ('alvaro')`
+* `insert into animal (nombre, persona_id) values ('luna', 8)`
+
+Primero hay que averiguar si existe la persona (puede tener varias mascotas), si no existe insertamos la fila. En ambos casos, agregar el `id` de la fila como `persona_id` dentro de la fila de animal.
