@@ -58,3 +58,98 @@ Si ponemos `4567` en el campo, sería un número valido, pero seguro que *no* ex
 `no se encontro al animal solicitado`
 
 Entonces, ese posible flujo está considerado en el código del Controller.
+
+# DAO
+
+En realidad la Controller comunica con la Service, pero justamente en ese caso, la Service hace poco y nada, entonces saltamos a la DAO directamente.
+
+```java
+    public Animal getAnimal(int idAnimal) throws SQLException {
+        Connection con = JDBCConnection.connectToDatabase();
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery("select * from animales where id = " + idAnimal);
+
+        Animal animal = null;
+        if (rs.next()) {
+            String nombreAnimal = rs.getString(2);
+            System.out.println("NOMBRE DEL ANIMAL " + nombreAnimal);
+            TipoAnimal tipo = TipoAnimal.valueOf(rs.getString(6));
+            if (tipo == TipoAnimal.GATO) {
+                animal = new Gato(nombreAnimal);
+            } else if (tipo == TipoAnimal.PERRO) {
+                animal = new Perro(nombreAnimal);
+            } else {
+                animal = new Gallo(nombreAnimal);
+            }
+            int cantidadPatas = rs.getInt(3);
+            while (animal.getCantidadPatas() > cantidadPatas) {
+                animal.perderPata();
+            }
+        }
+        JDBCConnection.closeConnectionToDatabase(con);
+        return animal;
+    }
+```
+
+Los pasos y flujos son más o menos lo siguiente:
+
+* conectar a la BBDD
+* mandar petición SQL para animal con `id` igual al ingresado
+* si hay resultado
+    * sacar cada columna de la fila devuelta
+    * crear un objeto en base del tipo de animal
+    * asegurar que tiene las patas que le corresponde
+* si no hay resultado
+    * no hay nada, el objeto animal será nulo
+* cerrar la BBDD
+
+# BBDD
+
+Miramos la BBDD y vimos las tablas y contenido. Se usa la aplicación Workbench y mandamos varios peticiones:
+
+* `select * from animales`
+* `select * from animales where id = 4`
+
+Observamos que hay una tabla para animales y una para sus dueños, `personas`. Usamos la aplicación de Guardería para comparar la filas de la BBDD con lo que aparece en la aplicación. La fila 4 tiene:
+
+    id      nombre     cant_patas   tiene_plumas    persona_id    tipo_animal
+    4       Trinidad   4            0               2             GATO
+
+Trinidad tiene dueño! Pero lo que aparece en la página es:
+
+    Trinidad dice Miau.
+
+Como si no tuviera. Al mirar el código de DAO, nos dimos cuenta que no hace nada con `persona_id`, pero en Workbench si pedimos esa fila (`select * from personas where id = 2`) nos la devuelve, un tipo llamado *Marcelo*.
+
+# Ejercicio
+
+Decidimos agregar la funcionalidad de reconocer el dueño de la mascota. Como la clase `Animal` ya puede tener un dueño y la clase `Gato` va a emitir sonido con información del dueño si está configurado, la única clase que había que cambiar era la DAO.
+
+Una vez tengamos la fila del animal, tendríamos que usar el `persona_id` para buscar la fila correspondiente del dueño. La lógica sería:
+
+* conectar a la BBDD
+* mandar petición SQL para animal con `id` igual al ingresado
+* si hay resultado
+    * sacar cada columna de la fila devuelta
+    * crear un objeto en base del tipo de animal
+    * asegurar que tiene las patas que le corresponde
+    * mandar petición SQL para la persona con `id` igual al `persona_id`
+    * si hay resultado
+         * sacar la columna del nombre
+         * crear objeto `User`
+         * asignar el dueño del animal (ese objeto)
+* si no hay resultado
+    * no hay nada, el objeto animal será nulo
+* cerrar la BBDD
+
+Terminamos agregando:
+
+            int idPersona = rs.getInt(5);
+            ResultSet rs2 = st.executeQuery("select * from personas where id = " + idPersona);
+
+            if (rs2.next()) {
+                String duenioNombre = rs2.getString(2);
+                User duenio = new User();
+                duenio.setName(duenioNombre);
+                animal.setDuenio(duenio);
+            }
