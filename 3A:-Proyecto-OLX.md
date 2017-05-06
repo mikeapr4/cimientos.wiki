@@ -1,0 +1,3 @@
+Una aplicación de mercado de productos, donde cada persona registrada puede poner y contestar anuncios. Un usuario no registrado puede navegar por los productos igual, buscando por palabras en el titulo. 
+
+Cada aviso tiene una categoría, titulo, descripción, precio y imagen (url). No se puede comprar en la aplicación, solo mandar mensajes, y cada usuario tiene un buzón en la aplicación. Cuando un vendedor y un comprador se poner de acuerdo, el vendedor puede borrar su aviso.
