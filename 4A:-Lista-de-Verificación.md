@@ -34,4 +34,4 @@
 
 ### DAO/SQL
 
-15. Tienen comandos SQL escritos (y probados directamente contra la BBDD) para las acciones para cada tabla?
+15. Tenés comandos SQL escritos (y probados directamente contra la BBDD) para las acciones para cada tabla?
